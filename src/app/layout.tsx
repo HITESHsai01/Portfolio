@@ -26,7 +26,25 @@ export const metadata: Metadata = {
     template: `%s | ${profile.name}`,
   },
   description:
-    "AI/ML Engineer and B.Tech CSE (AI/ML) student at VIT Bhopal (2027) building practical AI systems, LLM applications, and full-stack software.",
+    "AI/ML Engineer and B.Tech CSE (AI/ML) student at VIT Bhopal (2027) building practical AI systems, LLM applications, RAG pipelines, and full-stack software.",
+  keywords: [
+    "Hitesh Sai B",
+    "AI/ML Engineer",
+    "Applied AI Engineer",
+    "Generative AI Engineer",
+    "LLM Engineer",
+    "AI Systems Engineer",
+    "VIT Bhopal",
+    "PyTorch",
+    "Next.js",
+    "FastAPI",
+    "Machine Learning Portfolio",
+  ],
+  authors: [{ name: profile.name, url: profile.contacts.github.href }],
+  creator: profile.name,
+  alternates: {
+    canonical: "/",
+  },
   icons: {
     icon: "/images/logo.jpg",
   },
@@ -38,10 +56,36 @@ export const metadata: Metadata = {
     description: profile.headline,
     siteName: `${profile.name} Portfolio`,
   },
+  twitter: {
+    card: "summary_large_image",
+    title: `${profile.name} — ${profile.roleLine}`,
+    description: profile.headline,
+  },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  url: siteUrl,
+  image: `${siteUrl}${profile.avatarUrl}`,
+  email: profile.contacts.email.value,
+  jobTitle: "AI/ML Engineer",
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: profile.institution,
+  },
+  sameAs: [profile.contacts.github.href, profile.contacts.linkedin.href],
 };
 
 export default function RootLayout({
@@ -54,6 +98,12 @@ export default function RootLayout({
       lang="en"
       className={`${sora.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
+      </head>
       <body className="flex min-h-full flex-col bg-[hsl(var(--background))] text-[hsl(var(--foreground))]">
         <a
           href="#main-content"

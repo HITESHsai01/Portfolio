@@ -32,6 +32,10 @@ export async function generateMetadata({
   return {
     title: project.title,
     description: project.shortDescription,
+    keywords: project.techStack,
+    alternates: {
+      canonical: `/projects/${project.slug}`,
+    },
     openGraph: {
       title: `${project.title} — Case Study`,
       description: project.shortDescription,

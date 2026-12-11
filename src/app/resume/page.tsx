@@ -13,6 +13,9 @@ import {
 export const metadata: Metadata = {
   title: "Resume",
   description: `Resume for ${profile.name} — ${profile.roleLine}`,
+  alternates: {
+    canonical: "/resume",
+  },
 };
 
 export default function ResumePage() {
