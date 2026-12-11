@@ -39,7 +39,7 @@ export function ContactSection() {
             id="contact-heading"
             className="mt-2 text-3xl font-extrabold tracking-[-0.04em] text-[hsl(var(--foreground))] sm:text-4xl"
           >
-            Let&apos;s Connect &amp; Build Someting
+            Let&apos;s Connect &amp; Build Something
           </h2>
           <p className="mt-4 max-w-xl text-sm font-light leading-relaxed text-[hsl(var(--muted))]">
             I am actively seeking engineering opportunities across AI/ML, Applied AI,
